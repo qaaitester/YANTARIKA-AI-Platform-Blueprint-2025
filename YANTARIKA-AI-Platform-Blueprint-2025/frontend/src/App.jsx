@@ -8,6 +8,8 @@ import Playground from './pages/Playground';
 import KnowledgeBase from './pages/KnowledgeBase';
 import Chat from './pages/Chat';
 import ApiKeys from './pages/ApiKeys';
+import AuthPage from './pages/AuthPage';
+import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { CreditProvider } from './context/CreditContext';
 
@@ -19,12 +21,15 @@ function App() {
           <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
             <AnimatePresence mode="wait">
               <Routes>
+                <Route path="/login" element={<AuthPage />} />
                 <Route path="/" element={<HomePage />} />
-                <Route path="/dashboard" element={<Layout><Dashboard /></Layout>} />
-                <Route path="/playground/:tool?" element={<Layout><Playground /></Layout>} />
-                <Route path="/knowledge" element={<Layout><KnowledgeBase /></Layout>} />
-                <Route path="/chat" element={<Layout><Chat /></Layout>} />
-                <Route path="/api-keys" element={<Layout><ApiKeys /></Layout>} />
+                <Route element={<ProtectedRoute />}>
+                  <Route path="/dashboard" element={<Layout><Dashboard /></Layout>} />
+                  <Route path="/playground/:tool?" element={<Layout><Playground /></Layout>} />
+                  <Route path="/knowledge" element={<Layout><KnowledgeBase /></Layout>} />
+                  <Route path="/chat" element={<Layout><Chat /></Layout>} />
+                  <Route path="/api-keys" element={<Layout><ApiKeys /></Layout>} />
+                </Route>
               </Routes>
             </AnimatePresence>
           </div>

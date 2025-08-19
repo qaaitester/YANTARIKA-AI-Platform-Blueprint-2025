@@ -48,10 +48,27 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('yantarika_user');
   };
 
+  const signup = async (name, email, password) => {
+    // Simulate signup
+    const mockUser = {
+      id: Date.now().toString(),
+      email,
+      name,
+      avatar: `https://i.pravatar.cc/150?u=${email}`,
+      plan: 'Starter',
+      credits: 50
+    };
+
+    setUser(mockUser);
+    localStorage.setItem('yantarika_user', JSON.stringify(mockUser));
+    return mockUser;
+  };
+
   const value = {
     user,
     login,
     logout,
+    signup,
     loading
   };
 
